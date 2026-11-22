@@ -15,7 +15,14 @@ Built by [Alex Aguirre](https://theovercode.ai/proyectos) (THEOVERCODE, Madrid).
 | [`stripe-paywall-check`](skills/stripe-paywall-check/SKILL.md) | Paid content gated only in the UI, unsigned webhooks, plan or price trusted from the client |
 | [`finding-verifier`](skills/finding-verifier/SKILL.md) | Turns a candidate into VERIFIED or INFERRED, with the missing evidence named |
 
-Plus [`lab/`](lab/README.md): a local Supabase schema with the flaws planted on purpose, to practise the skills and to measure agents against known answers.
+Plus:
+
+- [`lab/`](lab/README.md): a local Supabase schema with five flaws planted on purpose, to practise the skills and to measure agents against known answers.
+- [`tools/ovc-triage.cjs`](tools/ovc-triage.cjs): the first-pass triage I run on every authorized target. Finds the real origin behind Cloudflare (DNS, SPF, crt.sh, optional Shodan), probes exposed database and admin ports on it, pulls Supabase, Firebase and Stripe keys from the JS bundles, checks 35 sensitive Supabase tables for open RLS, and writes an `OPPLAN.md` and a `findings_validated.md` to `./triage-out/`. Node 18+, no dependencies.
+  ```bash
+  node tools/ovc-triage.cjs https://app.example-you-own.com --no-shodan
+  ```
+- [`guides/`](guides/): my field guides, in Spanish, for [nmap](guides/nmap-es.md) and [Shodan](guides/shodan-es.md) in web-app audits.
 
 ## Install
 
