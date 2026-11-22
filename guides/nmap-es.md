@@ -1,6 +1,6 @@
 # Guía Operativa de Nmap — Reconocimiento, Puertos, NSE y Evasión
 
-Documento de doctrina operativa para THEOVERCODE / SEGURIDAD. Creado en octubre de 2026.
+Guía de campo para auditorías web autorizadas. Octubre de 2026.
 Nmap 7.98 está instalado en WSL Ubuntu (`/usr/bin/nmap`) con 612 scripts NSE en `/usr/share/nmap/scripts/`.
 
 ---

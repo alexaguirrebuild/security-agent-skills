@@ -1,6 +1,6 @@
-# Guía Operativa Shodan: Capacidades, Filtros Avanzados y CLI (Workspace SEGURIDAD)
+# Guía Operativa Shodan: Capacidades, Filtros Avanzados y CLI
 
-> **Perfil de cuenta:** Plan Academic / Developer (Verificado: `unlocked: true`)  
+> **Probado con:** plan Academic / Developer de Shodan. 
 > **Límites clave del plan:** 100 Query Credits/mes, 100 Scan Credits/mes, 16 IPs en Monitor/Alerts. Filtro `vuln:` y `has_vuln:true` desbloqueados en la **interfaz web**; API/CLI optimizada vía InternetDB o sustitución por producto/versión.
 
 ---
@@ -180,7 +180,7 @@ shodan scan list
 
 ## 3. Sistema de Alertas y Monitorización (`shodan alert`)
 
-El plan Academic/Dev incluye **16 IPs de monitoreo continuo**. Permite vigilar la infraestructura de un cliente durante una auditoría para recibir avisos si abren un puerto o exponen una base de datos.
+El plan Academic/Dev incluye **16 IPs de monitoreo continuo**. Sirve para vigilar la infraestructura auditada (con autorización) durante el encargo para recibir avisos si abren un puerto o exponen una base de datos.
 
 ```bash
 # 1. Crear alerta para un rango o IPs
@@ -206,8 +206,8 @@ shodan alert remove <ALERT_ID>
 
 ```bash
 # One-liner para comprobar CVEs de una lista de IPs en segundos
-cat ips.txt | while read ip; do 
-  curl -s "https://internetdb.shodan.io/${ip}" | jq -r 'select(.vulns != null and (.vulns | length > 0)) | "\(.ip) -> \(.vulns | join(", "))"'; 
+cat ips.txt | while read ip; do
+  curl -s "https://internetdb.shodan.io/${ip}" | jq -r 'select(.vulns != null and (.vulns | length > 0)) | "\(.ip) -> \(.vulns | join(", "))"';
 done
 ```
 
