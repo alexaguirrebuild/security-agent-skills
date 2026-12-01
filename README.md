@@ -1,4 +1,15 @@
-# security-agent-skills
+<img src=".github/assets/banner.png" alt="security-agent-skills. No evidence, no finding. Claude Code skills to audit AI-built SaaS." width="100%">
+
+<div align="center">
+
+[![Claude Code skills](https://img.shields.io/badge/Claude%20Code-skills-2B3BFF?style=for-the-badge&labelColor=05060A)](skills)
+[![Supabase](https://img.shields.io/badge/Supabase-RLS-2B3BFF?style=for-the-badge&logo=supabase&logoColor=white&labelColor=05060A)](skills/supabase-rls-audit/SKILL.md)
+[![Stripe](https://img.shields.io/badge/Stripe-paywalls-2B3BFF?style=for-the-badge&logo=stripe&logoColor=white&labelColor=05060A)](skills/stripe-paywall-check/SKILL.md)
+[![License MIT](https://img.shields.io/badge/License-MIT-2B3BFF?style=for-the-badge&labelColor=05060A)](LICENSE)
+
+</div>
+
+---
 
 Skills for Claude Code (and any agent that reads `SKILL.md`) to audit the apps people now ship in days with AI: Next.js or similar frontends on Supabase, with Stripe for payments.
 
@@ -23,6 +34,18 @@ Plus:
   node tools/ovc-triage.cjs https://app.example-you-own.com --no-shodan
   ```
 - [`guides/`](guides/): my field guides, in Spanish, for [nmap](guides/nmap-es.md) and [Shodan](guides/shodan-es.md) in web-app audits.
+
+
+## How a finding is born
+
+```mermaid
+flowchart LR
+    S["Scope in writing"] --> T["ovc-triage.cjs<br/>origin, ports, keys in bundles, open tables"]
+    T --> C["Candidate<br/>from an audit skill"]
+    C --> V{"finding-verifier"}
+    V -->|"request + response + data seen"| OK["VERIFIED<br/>with the patch that closes it"]
+    V -->|"something missing"| IN["INFERRED<br/>names the missing evidence"]
+```
 
 ## Install
 
